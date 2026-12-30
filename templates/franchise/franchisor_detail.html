@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    {{ franchisor.name }}
+  </h1>
+  <p><strong>Country:</strong> {{ franchisor.country }}</p>
+
+  <h4>Franchises</h4>
+  <ul>
+    {% for franchise in franchisor.franchises.all %}
+      <li><a href="{% url 'franchise:franchise-detail' pk=franchise.id %}">{{ franchise.location }}</a></li>
+    {% empty %}
+      <li>No franchises!</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

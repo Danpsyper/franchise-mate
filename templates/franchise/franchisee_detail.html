@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    Username: {{ franchisee.username }}
+  </h1>
+
+  <p><strong>First name:</strong> {{ franchisee.first_name }}</p>
+  <p><strong>Last name:</strong> {{ franchisee.last_name }}</p>
+  <p><strong>Company:</strong> {{ franchisee.company }}</p>
+  <p><strong>Email:</strong> {{ franchisee.email }}</p>
+  <p><strong>Phone number:</strong> {{ franchisee.phone_number }}</p>
+
+  <div class="ml-3">
+    <h4>Franchises</h4>
+    {% for franchise in franchisee.franchises.all %}
+      <hr>
+      <p><strong>Location:</strong> <a href="{% url 'franchise:franchise-detail' pk=franchise.id %}">{{ franchise.location }}</a></p>
+      <p><strong>Franchisor:</strong> {{ franchise.franchisor.name }}</p>
+    {% empty %}
+      <p>No franchises!</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Franchisor List</h1>
+
+  {% if franchisor_list %}
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Country</th>
+      </tr>
+      {% for franchisor in franchisor_list %}
+        <tr>
+          <td>{{ franchisor.id }}</td>
+          <td>
+            <a href="{% url 'franchise:franchisor-detail' pk=franchisor.id %}">{{ franchisor.name }}</a>
+          </td>
+          <td>{{ franchisor.country }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>There are no franchisors in the service.</p>
+  {% endif %}
+{% endblock %}

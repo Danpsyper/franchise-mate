@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Worker List</h1>
+
+  {% if worker_list %}
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Franchise</th>
+      </tr>
+      {% for worker in worker_list %}
+        <tr>
+          <td>{{ worker.id }}</td>
+          <td>
+            <a href="{% url 'franchise:worker-detail' pk=worker.id %}">
+              {{ worker }}
+            </a>
+            </td>
+          <td>{{ worker.position }}</td>
+          <td>
+            <a href="{% url 'franchise:franchise-detail' pk=worker.franchise.id %}">
+              {{ worker.franchise.franchisor.name }} ({{ worker.franchise.location }})
+            </a>
+          </td>
+          </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>There are no workers in the service.</p>
+  {% endif %}
+{% endblock %}

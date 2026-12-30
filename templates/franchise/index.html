@@ -1,6 +1,15 @@
-<!DOCTYPE html>
-<html>
-  <body>
-    <h1>Hello, {{ name }}!</h1>
-  </body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Franchise manager Home</h1>
+    <p>Welcome to Best manager Ever!</p>
+    <h2>Dynamic content</h2>
+    <p>The frinchise manager has the following record counts:</p>
+    <ul>
+        <li><strong>Franchises:</strong> {{ num_franchises }}</li>
+        <li><strong>Franchisees:</strong> {{ num_franchisees }}</li>
+        <li><strong>Franchisors:</strong> {{ num_franchisors }}</li>
+        <li><strong>Workers</strong> {{ num_workers }}</li>
+    </ul>
+
+{% endblock %}

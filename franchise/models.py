@@ -48,7 +48,6 @@ class Worker(models.Model):
     class Meta:
         ordering = ["first_name", "last_name"]
 
-
     def __str__(self):
         return self.first_name + " " + self.last_name
 
@@ -59,6 +58,8 @@ class Franchisee(AbstractUser):
     company = models.CharField(max_length=200, blank=True)
 
     class Meta(AbstractUser.Meta):
+        verbose_name = "franchisee"
+        verbose_name_plural = "franchisees"
         ordering = ["first_name", "last_name", "company"]
 
     def __str__(self):
