@@ -14,21 +14,23 @@ urlpatterns = [
     path(
         "franchisors/",
         FranchisorListView.as_view(),
-        name="franchisor_list",
+        name="franchisor-list",
     ),
     path(
-        "francchises/",
+        "franchises/",
         FranchiseListView.as_view(),
-        name="francchise_list",
+        name="franchise-list",
     ),
     path(
         "workers/",
         WorkerListView.as_view(),
-        name="workers_list",
+        name="worker-list",
     ),
     path(
         "franchisees/",
         FranchiseeListView.as_view(),
-        name="franchisee_list",
+        name="franchisee-list",
     )
 ]
+
+app_name = "franchise"

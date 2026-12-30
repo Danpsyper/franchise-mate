@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <h1>
+    Franchisor List
+  </h1>
+
+  {% if franchisor_list %}
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Country</th>
+        <th>Update</th>
+        <th>Delete</th>
+      </tr>
+      {% for franchisor in franchisor_list %}
+        <tr>
+          <td>{{ franchisor.id }}</td>
+          <td>{{ franchisor.name }}</td>
+          <td>{{ franchisor.country }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>There are no franchisors in the service.</p>
+  {% endif %}
+{% endblock %}

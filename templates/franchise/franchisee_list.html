@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <h1>Franchisee List</h1>
+
+  {% if franchisee_list %}
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Company</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Phone number</th>
+      </tr>
+      {% for franchisee in franchisee_list %}
+        <tr>
+          <td>{{ franchisee.id }}</td>
+          <td>
+            {{ franchisee.username }} {% if user == franchisee %}(Me){% endif %}
+          </td>
+          <td>{{ franchisee.company }}</td>
+          <td>{{ franchisee.first_name }}</td>
+          <td>{{ franchisee.last_name }}</td>
+          <td>{{ franchisee.phone_number }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No franchisees found.</p>
+  {% endif %}
+{% endblock %}

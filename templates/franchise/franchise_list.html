@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <h1>
+    Franchise List
+
+  </h1>
+
+  {% if franchise_list %}
+    <ul>
+      {% for franchise in franchise_list %}
+        <li>
+          {{ franchise.id }} {{ franchise.location }} ({{ franchise.franchisor.name }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no franchises in the service.</p>
+  {% endif %}
+{% endblock %}
