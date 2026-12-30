@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
 
 {% block content %}
   <h1>Franchisee List</h1>
@@ -18,7 +17,8 @@
         <tr>
           <td>{{ franchisee.id }}</td>
           <td>
-            {{ franchisee.username }} {% if user == franchisee %}(Me){% endif %}
+            <a href="{% url 'franchise:franchisee-detail' pk=franchisee.id %}">{{ franchisee.username }}</a>
+            {% if user == franchisee %}(Me){% endif %}
           </td>
           <td>{{ franchisee.company }}</td>
           <td>{{ franchisee.first_name }}</td>

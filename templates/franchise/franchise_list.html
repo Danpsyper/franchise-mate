@@ -1,20 +1,38 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
 
 {% block content %}
-  <h1>
-    Franchise List
-
-  </h1>
+  <h1>Franchise List</h1>
 
   {% if franchise_list %}
-    <ul>
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Franchisor</th>
+        <th>Location</th>
+        <th>Franchisee</th>
+      </tr>
       {% for franchise in franchise_list %}
-        <li>
-          {{ franchise.id }} {{ franchise.location }} ({{ franchise.franchisor.name }})
-        </li>
+        <tr>
+          <td>{{ franchise.id }}</td>
+          <td>
+            <a href="{% url 'franchise:franchise-detail' pk=franchise.id %}">
+              {{ franchise.franchisor.name }}
+            </a>
+          </td>
+          <td>{{ franchise.location }}</td>
+          <td>
+          {% if franchise.franchisee %}
+            <a href="{% url 'franchise:franchisee-detail' pk=franchise.franchisee.id %}">
+              {{ franchise.franchisee }} ({{ franchise.franchisee.username}})
+            </a>
+            {% if franchise.franchisee == user %}(Me){% endif %}
+          {% else %}
+            None
+          {% endif %}
+        </td>
+        </tr>
       {% endfor %}
-    </ul>
+    </table>
   {% else %}
     <p>There are no franchises in the service.</p>
   {% endif %}

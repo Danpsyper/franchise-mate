@@ -1,10 +1,7 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
 
 {% block content %}
-  <h1>
-    Worker List
-  </h1>
+  <h1>Worker List</h1>
 
   {% if worker_list %}
     <table class="table">
@@ -17,10 +14,18 @@
       {% for worker in worker_list %}
         <tr>
           <td>{{ worker.id }}</td>
-          <td>{{ worker }}</td>
+          <td>
+            <a href="{% url 'franchise:worker-detail' pk=worker.id %}">
+              {{ worker }}
+            </a>
+            </td>
           <td>{{ worker.position }}</td>
-          <td>{{ worker.franchise }}</td>
-        </tr>
+          <td>
+            <a href="{% url 'franchise:franchise-detail' pk=worker.franchise.id %}">
+              {{ worker.franchise.franchisor.name }} ({{ worker.franchise.location }})
+            </a>
+          </td>
+          </tr>
       {% endfor %}
     </table>
   {% else %}

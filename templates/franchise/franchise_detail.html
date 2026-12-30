@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    {{ franchise.franchisor.name }}
+  </h1>
+  <p>Franchisor name: <a href="{% url 'franchise:franchisor-detail' pk=franchise.franchisor.id %}">{{ franchise.franchisor.name }}</a> ({{ franchise.franchisor.country }})</p>
+  <p>Location: {{ franchise.location }}</p>
+  <p>Franchisee: {{ franchise.franchisee|default:"None" }}</p>
+
+  {% if not franchise.franchisee or franchise.franchisee == user %}
+    <form action="{% url 'franchise:toggle-franchise-assign' pk=franchise.id %}" method="post">
+      {% csrf_token %}
+      {% if franchise.franchisee == user %}
+        <button type="submit" class="btn btn-danger">Remove me from this franchise</button>
+      {% else %}
+        <button type="submit" class="btn btn-success">Assign me to this franchise</button>
+      {% endif %}
+    </form>
+  {% endif %}
+
+  <h4>Workers</h4>
+  <ul>
+    {% for worker in franchise.workers.all %}
+      <li><a href="{% url 'franchise:worker-detail' pk=worker.id %}">{{ worker }}</a> ({{ worker.position }})</li>
+    {% empty %}
+      <li>No workers!</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

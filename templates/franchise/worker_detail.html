@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    {{ worker }}
+  </h1>
+  <p><strong>Position:</strong> {{ worker.position }}</p>
+  <p><strong>Franchise:</strong> <a href="{% url 'franchise:franchise-detail' pk=worker.franchise.id %}">{{ worker.franchise.franchisor.name }} ({{ worker.franchise.location }})</a></p>
+  <p><strong>Email:</strong> {{ worker.email }}</p>
+  <p><strong>Phone number:</strong> {{ worker.phone_number }}</p>
+{% endblock %}
