@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Franchisor List</h1>
+  <div class="d-flex justify-content-between align-items-center">
+    <h1>Franchisor List</h1>
+    <a href="{% url 'franchise:franchisor-create' %}" class="btn btn-primary" title="Add franchisor">+</a>
+  </div>
 
   {% if franchisor_list %}
     <table class="table">
@@ -17,6 +20,12 @@
             <a href="{% url 'franchise:franchisor-detail' pk=franchisor.id %}">{{ franchisor.name }}</a>
           </td>
           <td>{{ franchisor.country }}</td>
+          <td>
+            <a href="{% url 'franchise:franchisor-update' pk=franchisor.id %}" class="btn btn-secondary btn-sm">Update</a>
+          </td>
+          <td>
+            <a href="{% url 'franchise:franchisor-delete' pk=franchisor.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </td>
         </tr>
       {% endfor %}
     </table>

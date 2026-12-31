@@ -10,7 +10,18 @@ from franchise.views import (
     FranchiseDetailView,
     WorkerDetailView,
     FranchiseeDetailView,
-
+    FranchiseCreationView,
+    FranchisorCreationView,
+    WorkerCreationView,
+    FranchiseeCreationView,
+    FranchisorUpdateView,
+    FranchiseUpdateView,
+    WorkerUpdateView,
+    FranchiseeUpdateView,
+    FranchisorDeleteView,
+    FranchiseDeleteView,
+    WorkerDeleteView,
+    FranchiseeDeleteView,
 )
 
 urlpatterns = [
@@ -26,6 +37,21 @@ urlpatterns = [
         name="franchisor-detail",
     ),
     path(
+        "franchisors/create/",
+        FranchisorCreationView.as_view(),
+        name="franchisor-create",
+    ),
+    path(
+        "franchisors/update/<int:pk>/",
+        FranchisorUpdateView.as_view(),
+        name="franchisor-update",
+    ),
+    path(
+        "franchisors/delete/<int:pk>/",
+        FranchisorDeleteView.as_view(),
+        name="franchisor-delete",
+    ),
+    path(
         "franchises/",
         FranchiseListView.as_view(),
         name="franchise-list",
@@ -34,6 +60,21 @@ urlpatterns = [
         "franchises/<int:pk>/",
         FranchiseDetailView.as_view(),
         name="franchise-detail",
+    ),
+    path(
+        "franchises/create/",
+        FranchiseCreationView.as_view(),
+        name="franchise-create",
+    ),
+    path(
+        "franchises/update/<int:pk>/",
+        FranchiseUpdateView.as_view(),
+        name="franchise-update",
+    ),
+    path(
+        "franchises/delete/<int:pk>/",
+        FranchiseDeleteView.as_view(),
+        name="franchise-delete",
     ),
     path(
         "workers/",
@@ -46,6 +87,21 @@ urlpatterns = [
         name="worker-detail",
     ),
     path(
+        "workers/create/",
+        WorkerCreationView.as_view(),
+        name="worker-create",
+    ),
+    path(
+        "workers/update/<int:pk>/",
+        WorkerUpdateView.as_view(),
+        name="worker-update",
+    ),
+    path(
+        "workers/delete/<int:pk>/",
+        WorkerDeleteView.as_view(),
+        name="worker-delete",
+    ),
+    path(
         "franchisees/",
         FranchiseeListView.as_view(),
         name="franchisee-list",
@@ -54,7 +110,22 @@ urlpatterns = [
         "franchisees/<int:pk>/",
         FranchiseeDetailView.as_view(),
         name="franchisee-detail",
-    )
+    ),
+    path(
+        "franchisees/create/",
+        FranchiseeCreationView.as_view(),
+        name="franchisee-create",
+    ),
+    path(
+        "franchisees/update/<int:pk>/",
+        FranchiseeUpdateView.as_view(),
+        name="franchisee-update",
+    ),
+    path(
+        "franchisees/delete/<int:pk>/",
+        FranchiseeDeleteView.as_view(),
+        name="franchisee-delete",
+    ),
 ]
 
 app_name = "franchise"

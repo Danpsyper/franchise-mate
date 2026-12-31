@@ -5,6 +5,7 @@ from django.urls import reverse_lazy
 from django.views import generic
 from django.views.decorators.http import require_POST
 
+from franchise.forms import FranchiseeCreationForm, FranchiseeUpdateForm, FranchiseeDeleteForm
 from franchise.models import Franchisor, Worker, Franchise, Franchisee
 
 
@@ -20,6 +21,7 @@ def toggle_franchise_assign(request, pk):
         franchise.save()
     return redirect("franchise:franchise-detail", pk=pk)
 
+@login_required
 def index(request):
     num_franchisees = Franchisee.objects.count()
     num_franchises = Franchise.objects.count()
@@ -40,17 +42,35 @@ def index(request):
     return render(request, "franchise/index.html", context=context)
 
 
-class FranchisorListView(generic.ListView):
+class FranchisorListView(LoginRequiredMixin, generic.ListView):
     model = Franchisor
     fields = "__all__"
     paginate_by = 5
+
 
 class FranchisorDetailView(LoginRequiredMixin, generic.DetailView):
     model = Franchisor
     queryset = Franchisor.objects.prefetch_related("franchises")
 
 
-class FranchiseListView(generic.ListView):
+class FranchisorCreationView(LoginRequiredMixin, generic.CreateView):
+    model = Franchisor
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:franchisor-list")
+
+
+class FranchisorUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Franchisor
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:franchisor-list")
+
+
+class FranchisorDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = Franchisor
+    success_url = reverse_lazy("franchise:franchise-list")
+
+
+class FranchiseListView(LoginRequiredMixin, generic.ListView):
     model = Franchise
     fields = "__all__"
     paginate_by = 5
@@ -70,21 +90,77 @@ class FranchiseDetailView(LoginRequiredMixin, generic.DetailView):
         return context
 
 
-class WorkerListView(generic.ListView):
+class FranchiseCreationView(LoginRequiredMixin, generic.CreateView):
+    model = Franchise
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:franchise-list")
+
+
+class FranchiseUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Franchise
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:franchise-list")
+
+
+class FranchiseDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = Franchise
+    success_url = reverse_lazy("franchise:franchise-list")
+
+
+class WorkerListView(LoginRequiredMixin, generic.ListView):
     model = Worker
     fields = "__all__"
     paginate_by = 5
+
 
 class WorkerDetailView(LoginRequiredMixin, generic.DetailView):
     model = Worker
     queryset = Worker.objects.select_related("franchise")
 
 
-class FranchiseeListView(generic.ListView):
+class WorkerCreationView(LoginRequiredMixin, generic.CreateView):
+    model = Worker
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:worker-list")
+
+
+class WorkerUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Worker
+    fields = "__all__"
+    success_url = reverse_lazy("franchise:franchise-list")
+
+class WorkerDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = Worker
+    success_url = reverse_lazy("franchise:worker-list")
+
+
+class FranchiseeListView(LoginRequiredMixin, generic.ListView):
     model = Franchisee
     paginate_by = 5
+
 
 class FranchiseeDetailView(LoginRequiredMixin, generic.DetailView):
     model = Franchisee
     queryset = Franchisee.objects.prefetch_related("franchises")
 
+class FranchiseeCreationView(LoginRequiredMixin, generic.CreateView):
+    model = Franchisee
+    form_class = FranchiseeCreationForm
+    success_url = reverse_lazy("franchise:franchisee-list")
+
+
+class FranchiseeUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Franchisee
+    form_class = FranchiseeUpdateForm
+    success_url = reverse_lazy("franchise:franchisee-list")
+
+
+class FranchiseeDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = Franchisee
+    form_class = FranchiseeDeleteForm
+    success_url = reverse_lazy("franchise:franchisee-list")
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.object
+        return kwargs
