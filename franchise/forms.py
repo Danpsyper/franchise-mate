@@ -56,3 +56,43 @@ class FranchiseeDeleteForm(forms.Form):
         if not self.user.check_password(password):
             raise forms.ValidationError("Incorrect password.")
         return password
+
+
+class FranchiseeSearchForm(forms.Form):
+    username = forms.CharField(
+        max_length=150,
+        required=False,
+        label="",
+        widget=forms.TextInput(attrs={"placeholder": "Search by username"}),
+    )
+
+
+class FranchiseSearchForm(forms.Form):
+    location = forms.CharField(
+        max_length=150,
+        required=False,
+        label="",
+        widget=forms.TextInput(attrs={"placeholder": "Search by location"}),
+    )
+
+
+class FranchisorSearchForm(forms.Form):
+    name = forms.CharField(
+        max_length=150,
+        required=False,
+        label="",
+        widget=forms.TextInput(
+            attrs={"placeholder": "Search by name"}
+        ),
+    )
+
+
+class WorkerSearchForm(forms.Form):
+    name = forms.CharField(
+        max_length=150,
+        required=False,
+        label="",
+        widget=forms.TextInput(
+            attrs={"placeholder": "Search by name"}
+        ),
+    )

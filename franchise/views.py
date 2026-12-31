@@ -1,11 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from django.views.decorators.http import require_POST
 
-from franchise.forms import FranchiseeCreationForm, FranchiseeUpdateForm, FranchiseeDeleteForm
+from franchise.forms import FranchiseeCreationForm, FranchiseeUpdateForm, FranchiseeDeleteForm, FranchiseeSearchForm, \
+    WorkerSearchForm, FranchiseSearchForm, FranchisorSearchForm
 from franchise.models import Franchisor, Worker, Franchise, Franchisee
 
 
@@ -47,6 +49,22 @@ class FranchisorListView(LoginRequiredMixin, generic.ListView):
     fields = "__all__"
     paginate_by = 5
 
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(object_list=object_list, **kwargs)
+        name = self.request.GET.get("name", "")
+        context["search_form"] = FranchisorSearchForm(
+            initial={"name": name})
+        return context
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        name = self.request.GET.get("name")
+
+        if name:
+            queryset = queryset.filter(name__icontains=name)
+
+        return queryset
+
 
 class FranchisorDetailView(LoginRequiredMixin, generic.DetailView):
     model = Franchisor
@@ -74,6 +92,22 @@ class FranchiseListView(LoginRequiredMixin, generic.ListView):
     model = Franchise
     fields = "__all__"
     paginate_by = 5
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(object_list=object_list, **kwargs)
+        location = self.request.GET.get("location", "")
+        context["search_form"] = FranchiseSearchForm(
+            initial={"location": location})
+        return context
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        location = self.request.GET.get("location")
+
+        if location:
+            queryset = queryset.filter(location__icontains=location)
+
+        return queryset
 
 
 class FranchiseDetailView(LoginRequiredMixin, generic.DetailView):
@@ -112,6 +146,22 @@ class WorkerListView(LoginRequiredMixin, generic.ListView):
     fields = "__all__"
     paginate_by = 5
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = WorkerSearchForm(self.request.GET)
+        return context
+
+    def get_queryset(self):
+        queryset = Worker.objects.select_related("franchise__franchisor")
+        form = WorkerSearchForm(self.request.GET)
+        if form.is_valid():
+            for word in form.cleaned_data["name"].split():
+                queryset = queryset.filter(
+                    Q(first_name__icontains=word)
+                    | Q(last_name__icontains=word)
+                )
+        return queryset
+
 
 class WorkerDetailView(LoginRequiredMixin, generic.DetailView):
     model = Worker
@@ -137,6 +187,22 @@ class WorkerDeleteView(LoginRequiredMixin, generic.DeleteView):
 class FranchiseeListView(LoginRequiredMixin, generic.ListView):
     model = Franchisee
     paginate_by = 5
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(object_list=object_list, **kwargs)
+        username = self.request.GET.get("username", "")
+        context["search_form"] = FranchiseeSearchForm(
+            initial={"username": username})
+        return context
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        username = self.request.GET.get("username")
+
+        if username:
+            queryset = queryset.filter(username__icontains=username)
+
+        return queryset
 
 
 class FranchiseeDetailView(LoginRequiredMixin, generic.DetailView):

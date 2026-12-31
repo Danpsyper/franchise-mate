@@ -1,10 +1,16 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block content %}
   <div class="d-flex justify-content-between align-items-center">
   <h1>Franchisee List</h1>
   <a href="{% url 'franchise:franchisee-create' %}" class="btn btn-primary" title="Add franchisee">+</a>
   </div>
+
+  <form action="" method="get">
+    {{ search_form|crispy }}
+    <input type="submit", value="🔎︎">
+  </form>
 
   {% if franchisee_list %}
     <table class="table">
@@ -15,6 +21,8 @@
         <th>First name</th>
         <th>Last name</th>
         <th>Phone number</th>
+        <th>Update</th>
+        <th>Delete</th>
       </tr>
       {% for franchisee in franchisee_list %}
         <tr>
@@ -40,3 +48,4 @@
     <p>No franchisees found.</p>
   {% endif %}
 {% endblock %}
+
